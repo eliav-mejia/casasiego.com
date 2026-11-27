@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Justo por Siego · sitemap de la marca v1.0.0 (2026-11-10)
+<!-- Justo por Siego · sitemap de la marca v1.0.1 (2026-11-27 · índice «Traje para Caballero A Medida CDMX - Justo by Siego»)
      URL para Search Console: https://casasiego.com/brands/justo/sitemap.xml (declarada también en /robots.txt).
      Solo URL indexables bajo /brands/justo/. Fuera: a-medida/ (noindex) y las direcciones antiguas de producto
      y guía de tallas (noindex, redirigen a tienda/#slug). Cada producto va como imagen de la tienda, con su #slug.
      Documentación: _interno/deployed/Marketing/sitemap-justo-v1.0.0.pdf -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://casasiego.com/brands/justo/</loc><lastmod>2026-11-10</lastmod>
+  <url><loc>https://casasiego.com/brands/justo/</loc><lastmod>2026-11-27</lastmod>
     <image:image><image:loc>https://casasiego.com/images/justo.esmx/Medicion_Camiseria_Becarios.jpg</image:loc></image:image>
     <image:image><image:loc>https://casasiego.com/images/justo.esmx/SacoGris_CorbataPlata_CamisaAzul_tweed_Mexicano_fvirreinal.jpg</image:loc></image:image>
     <image:image><image:loc>https://casasiego.com/images/justo.esmx/rack_suits%26shirts_fpisomadera.jpg</image:loc></image:image>
