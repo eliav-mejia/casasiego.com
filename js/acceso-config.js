@@ -8,9 +8,9 @@ window.CASASIEGO_ACCESO = {
   supabaseUrl: SB.url || '',              // https://<ref>.supabase.co
   publishableKey: SB.publishableKey || '', // sb_publishable_…
   supabaseJs: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js',
-  redirectOnError: 'visitante.html', // wrong credentials or any failure (relative to the home page)
+  redirectOnError: './?visitante=1', // wrong credentials or any failure (relative to the home page)
   redirectOnSuccess: 'cuenta/',      // after «Encantados de volvernos a encontrar»: the member's account page
-  redirectOnSkip: 'visitante.html', // «Omitir»: copy of the home page without the gate (v1.0.0 Unrecognized visitor)
+  redirectOnSkip: './?visitante=1',  // «Omitir»: public home page; ?visitante keeps index.html from sending them back
   messageMs: 3200,                 // how long the white message card stays before redirecting / opening
   timeoutMs: 10000                 // give up on Supabase after this and treat it as an error
 };

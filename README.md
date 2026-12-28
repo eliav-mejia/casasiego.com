@@ -10,8 +10,9 @@ Sitio de **Casa Siego®** (antes Synodé) y sus marcas: Fiel (retrato ejecutivo,
 
 ```
 casasiego.com/
-├── index.html                    portada Casa Siego (venta cruzada): Cap. I trajes (Justo), Cap. II mascotas (Fiel) · sin pop-up de enfoque desde v1.2.3
-├── visitante.html                copia de la portada sin pop-up, destino de «Omitir»: Cap. I trajes (Justo), Cap. II mascotas (Fiel)
+├── index.html                    portada pública, indexable, sin pop-up (antes visitante.html)
+├── miembro.html                  portada de miembros con pop-up de acceso (antes index.html); noindex
+├── visitante.html                dirección antigua: redirige a /
 ├── membresia/
 │   ├── index.html                términos y condiciones de la membresía del Club
 │   ├── equipo/index.html         índice del equipo (enlace en el pie de la portada): fotógrafos (Fiel) y sastres (Justo), fotos en images/Equipo/
@@ -36,7 +37,7 @@ casasiego.com/
 ├── js/acceso.js · js/acceso-config.js · css/acceso.css   pop-up de acceso de la portada (Supabase Auth, sin registro)
 ├── brands/
 │   ├── fiel/index.html           Fiel by Casa Siego · fotografía de mascotas (v1.2.3): «Reservar» → Payment Link del anticipo (España: correo)
-│   ├── fiel/agenda/              v1.2.3 · noindex, robots: calendario interno tras el pago (Stripe → <sesión>/?pago=cs_…)
+│   ├── fiel/agenda/              v1.2.3 · noindex: calendario interno tras el pago (Stripe → <sesión>/?pago=cs_…)
 │   │   ├── calendario.json       reglas: semana actual 3 horarios, siguiente 9; 9:00 o 16:00; domingo 30 %, nunca sábado (js/agenda.js)
 │   │   ├── ocupados.json         horarios confirmados, a mano al confirmar cada cita
 │   │   └── esencial/ · clasica/ · legado/   generadas por docs/src/agenda-fiel.py (js/agenda.js, css/agenda.css)
@@ -105,10 +106,12 @@ Servir desde la raíz del sitio (`py -m http.server 8130` → http://localhost:8
 
 ## Acceso a la portada
 
-`index.html` abre con un pop-up de inicio de sesión (Supabase Auth, sin registro). Éxito: la tarjeta gira a «Encantados de
-volvernos a encontrar» y abre la portada. Error: gira a «Esperamos tener el honor de conocerte pronto» y redirige a
-`brands/fiel/`. El pop-up solo aparece al llegar desde fuera del sitio (URL escrita, marcador, buscador) o con el avatar del menú (`#acceso`); «Inicio» y los enlaces internos llevan sin sesión a `visitante.html` y con sesión a la portada (casa.js 1.1.9, acceso.js 1.1.0). «Omitir», en gris claro bajo el botón Entrar, lleva a `visitante.html`: copia de la portada sin pop-up (versión 1.0.0 «Unrecognized visitor», noindex). Los cambios a `index.html` deben copiarse ahí. Sin proyecto Supabase configurado (`js/acceso-config.js` vacío), todo intento es error. Las marcas, la
-tienda y `404.html` no tienen pop-up. Es una barrera visual, no protección real del HTML: ver `_interno/acceso/acceso-casasiego.md`.
+Desde el 2026-12-28 `index.html` (`/`) es la portada pública: sin pop-up ni redirección, para que Google la indexe. Solo
+quien tiene una sesión guardada o pulsa el avatar (`#acceso`) pasa a `miembro.html`, la portada de miembros (noindex), con el
+pop-up de inicio de sesión (Supabase Auth, sin registro). Éxito: «Encantados de volvernos a encontrar» y abre `cuenta/`.
+Error u «Omitir»: vuelve a `/?visitante=1`; el parámetro evita un bucle con sesiones inválidas y se borra de la URL.
+`visitante.html` solo redirige a `/`. Sin proyecto Supabase configurado (`js/supabase-config.js` vacío), todo intento es
+error. Es una barrera visual, no protección real del HTML: ver `_interno/acceso/acceso-casasiego.md`.
 
 ## Identidad Casa Siego® (v1.1.0)
 

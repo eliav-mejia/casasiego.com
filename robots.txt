@@ -1,6 +1,6 @@
-# Casa Siego v1.0.3 — https://casasiego.com/robots.txt
-# Search engines may index the page. AI-training and dataset crawlers may not.
-# robots.txt is a request, not a lock: well-behaved crawlers obey it; scrapers may not.
+# Casa Siego v1.0.4 — https://casasiego.com/robots.txt
+# Search engines: everything except /docs/. AI-training and dataset crawlers: nothing.
+# Private pages (cuenta, registro, acceso, agenda) carry noindex; do not block them here or Google cannot read it.
 
 User-agent: GPTBot
 User-agent: ChatGPT-User
@@ -19,17 +19,8 @@ User-agent: Diffbot
 User-agent: img2dataset
 Disallow: /
 
-# Uncomment to also keep photographs out of Google Images (reduces discovery):
-# User-agent: Googlebot-Image
-# Disallow: /images/
-
 User-agent: *
 Disallow: /docs/
-Disallow: /brands/fiel/agenda/
-Disallow: /registro/
-Disallow: /acceso/
-Disallow: /cuenta/
-Allow: /
 
 Sitemap: https://casasiego.com/sitemap.xml
 Sitemap: https://casasiego.com/brands/justo/sitemap.xml

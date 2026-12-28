@@ -1,4 +1,4 @@
-/* Casa Siego — casa.js (v1.3.2)
+/* Casa Siego — casa.js (v1.3.3)
    Shared chrome for the public pages (not the shop or the suit builder, which have their own):
    1. Header with the CASA Siego® wordmark: transparent over a dark hero, white once you scroll,
       tucked away while scrolling down and back on the way up.
@@ -6,9 +6,8 @@
       the tone of the section being read into wine, and shifts to each link's own tone.
    3. Section tones: the page background eases between white and vintage beige as sections pass.
    4. A thin wine progress line at the top.
-   5. «Inicio» and the wordmark: with a saved member session they open index.html (js/acceso.js lets the member in);
-      without one they go straight to visitante.html. The sign-in card only appears for the avatar link (#acceso);
-      visitors without a session who type the address also land on visitante.html (see acceso.js).
+   5. «Inicio» and the wordmark: with a saved member session they open miembro.html (js/acceso.js lets the member in);
+      without one they open the public home page (/). The sign-in card only appears for the avatar link (#acceso).
    6. «A medida» and «Ready to Wear» are dropdowns (v1.3.1): Dama (Atemporal) first, then Caballero (Justo). Desktop: opens on hover, click or keyboard;
       the drawer lists both under it.
    7. Mobile drawer (v1.3.2): «A medida» and «Ready to Wear» are folded; a tap ripples, turns the chevron and unfolds
@@ -25,8 +24,8 @@
   var WORDMARK = '<span class="wordmark__casa">CASA</span> <span class="wordmark__siego">Siego</span><sup class="wordmark__r">&reg;</sup>';
   var TONE = { white: '#FFFFFF', beige: '#EEE4D3' };
 
-  // Members' sign-in (the gate of index.html): a grey profile silhouette in the header and atop the drawer
-  var ACCESO = ROOT + 'index.html#acceso';
+  // Members' sign-in (the gate of miembro.html): a grey profile silhouette in the header and atop the drawer
+  var ACCESO = ROOT + 'miembro.html#acceso';
   var AVATAR = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#D5D6D8"/>' +
     '<circle cx="16" cy="12.5" r="5.5" fill="#9A9CA0"/><ellipse cx="16" cy="30" rx="11" ry="9" fill="#9A9CA0"/></svg>';
 
@@ -51,7 +50,7 @@
   ];
 
   // A Supabase session saved by acceso.js or registro.js (key sb-<ref>-auth-token). Only a hint for routing:
-  // index.html checks the session with Supabase before opening, and sends anyone without one to visitante.html.
+  // miembro.html checks the session with Supabase before opening, and sends anyone without one to /.
   function sesionGuardada() {
     try {
       for (var i = 0; i < localStorage.length; i++) {
@@ -66,7 +65,7 @@
     var a = e.target.closest && e.target.closest('a[data-inicio]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    location.href = ROOT + (sesionGuardada() ? 'index.html' : 'visitante.html');
+    location.href = ROOT + (sesionGuardada() ? 'miembro.html' : '');
   }
 
   function current(href) {
