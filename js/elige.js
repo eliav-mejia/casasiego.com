@@ -1,5 +1,5 @@
 /* Casa Siego — elige.js (v1.0.0)
-   visitante.html: buttons marked data-elige="medida" or data-elige="rtw" first ask «Dama o Caballero»
+   index.html: buttons marked data-elige="medida" or data-elige="rtw" first ask «Dama o Caballero»
    in a small dialog, then go to A medida (Atemporal / Justo) or Ready to Wear (their tiendas).
    Without JavaScript the button keeps its own href (Caballero). */
 (function () {

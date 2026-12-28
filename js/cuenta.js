@@ -1,6 +1,6 @@
 /* Casa Siego — cuenta.js 1.0.0 (v1.4.2 · /cuenta/)
    Perfil del miembro: medidas sobre una silueta punteada, correo, teléfono, dirección y últimas transacciones.
-   - Valida la sesión con Supabase (auth.getUser); sin usuario → visitante.html.
+   - Valida la sesión con Supabase (auth.getUser); sin usuario → portada pública (/?visitante=1).
    - Lee todo con una llamada: public.mi_perfil() (0007, security invoker → RLS: solo lo propio).
    - Corrige teléfono y dirección con public.actualizar_mi_contacto() (0007): parámetros tipados, sin user id.
    - Las medidas se actualizan en la portada (index.html#medidas, js/medidas.js · historial de solo inserción).
@@ -197,7 +197,7 @@
   window.addEventListener('DOMContentLoaded', function () {
     var CFG = window.CASASIEGO_ACCESO || {};
     var aviso = $('cuenta-aviso'), salir = $('cuenta-salir');
-    var fuera = function () { location.replace('../visitante.html'); };
+    var fuera = function () { location.replace('../?visitante=1'); };
     if (!CFG.supabaseUrl || !CFG.publishableKey) return fuera();
     enlazarSilueta();
     $('contacto-editar').addEventListener('click', abrirFormulario);

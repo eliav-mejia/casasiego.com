@@ -1,15 +1,14 @@
-/* Casa Siego — acceso.js (v1.4.0)
-   Sign-in gate of the home page (index.html only; brand pages, terms and the shop have no gate).
+/* Casa Siego — acceso.js (v1.4.1)
+   Sign-in gate of the member home page (miembro.html only; brand pages, terms and the shop have no gate).
    1. A login card covers the page (no sign-up: accounts are created by Casa Siego in Supabase).
    2. On submit the card flips to a white card with a script message:
         success → «Encantados de volvernos a encontrar» → cuenta/ (the member's account page, v1.3.1)
-        error   → «Esperamos tener el honor de conocerte pronto» → visitante.html (v1.3.1; before: brands/fiel/)
+        error   → «Esperamos tener el honor de conocerte pronto» → public home page (/)
       Any failure counts as an error: wrong credentials, Supabase not configured, network, timeout.
    3. A valid Supabase session skips the gate on later visits.
-   3b. Without a session, every visit goes straight to visitante.html (no «Omitir» click needed); an inline script in
-       index.html's <head> does it before anything paints. The card only appears for the persona/avatar link (#acceso).
-   4. «Omitir», in light grey under the login, goes to visitante.html (copy of the home page without the gate,
-      version 1.0.0 «Unrecognized visitor»).
+   3b. Without a session, every visit goes straight to the public home page, / (no «Omitir» click needed); an inline script in
+       miembro.html's <head> does it before anything paints. The card only appears for the persona/avatar link (#acceso).
+   4. «Omitir», in light grey under the login, goes to the public home page (/?visitante=1, so index.html does not send them back).
    5. v1.4.0: with a session the page opens and fires «casa:sesion» on document with { cliente, sesion }, so
       js/medidas.js reuses this Supabase client (one client per page: two would race on refresh-token rotation).
    Deterrent only on a static host: the HTML is still downloadable. Real protection: _interno/acceso/acceso-casasiego.md. */
@@ -145,7 +144,7 @@
       if (busy) return;
       busy = true;
       if (window.casaMedir) window.casaMedir('casa_acceso', { paso: 'omitir' });
-      window.location.assign(CFG.redirectOnSkip || 'visitante.html');
+      window.location.assign(CFG.redirectOnSkip || './?visitante=1');
     });
 
     form.addEventListener('submit', function (e) {
@@ -166,7 +165,7 @@
       }).catch(function () {
         form.password.value = '';
         if (window.casaMedir) window.casaMedir('casa_acceso', { paso: 'error' });
-        flip(MSG_ERROR, function () { window.location.replace(CFG.redirectOnError || 'visitante.html'); });
+        flip(MSG_ERROR, function () { window.location.replace(CFG.redirectOnError || './?visitante=1'); });
       });
     });
 
@@ -182,7 +181,7 @@
         });
       }
       if (location.hash === '#acceso') return buildGate();
-      window.location.replace((CFG.redirectOnSkip || 'visitante.html') + location.search);
+      window.location.replace((CFG.redirectOnSkip || './?visitante=1') + location.search.replace('?', '&'));
     });
   }
 
